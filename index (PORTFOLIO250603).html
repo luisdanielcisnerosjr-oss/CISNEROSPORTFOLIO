@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Daniel Cisneros Sumano - Portafolio</title>
+    <!-- Carga de Tailwind CSS para un diseño responsive y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Configuración personalizada de Tailwind y fuente */
+        :root {
+            --primary-color: #00bcd4; /* Cian vibrante, inspirado en el PDF */
+            --bg-dark: #1f2937; /* Gris oscuro para secciones de contraste */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .text-primary-cyan { color: var(--primary-color); }
+        .bg-primary-cyan { background-color: var(--primary-color); }
+        .border-primary-cyan { border-color: var(--primary-color); }
+        .shadow-cyan { box-shadow: 0 10px 15px -3px rgba(0, 188, 212, 0.5), 0 4px 6px -2px rgba(0, 188, 212, 0.05); }
+
+        /* Estilo para la sección de portada (Hero) */
+        #hero {
+            /* 🛑🛑 PUNTO DE INSERCIÓN 1: Reemplaza esta URL con tu imagen de fondo para la portada 🛑🛑 */
+            background-image: url(https://i.ibb.co/8DKjyrRT/prueba.png); /* Placeholder para la imagen de fondo */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            filter: grayscale(80%); /* Simula el filtro grisáceo del PDF */
+            position: relative;
+            isolation: isolate; /* Para que el pseudo-elemento de overlay funcione */
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4); /* Overlay oscuro para legibilidad del texto */
+            z-index: -1;
+        }
+        /* Efecto hover en el menú */
+        nav a:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 1. BARRA DE NAVEGACIÓN (Header) -->
+    <header class="bg-white shadow-md fixed top-0 w-full z-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="#hero" class="text-2xl font-extrabold text-gray-900 tracking-wider">LDC<span class="text-primary-cyan">S</span></a>
+            <nav class="hidden md:flex space-x-8 text-lg font-medium">
+                <a href="#sobre-mi" class="text-gray-600 transition duration-300 hover:text-primary-cyan">Sobre Mí</a>
+                <a href="#habilidades" class="text-gray-600 transition duration-300 hover:text-primary-cyan">Habilidades</a>
+                <a href="#proyectos" class="text-gray-600 transition duration-300 hover:text-primary-cyan">Proyectos</a>
+                <a href="#contacto" class="text-primary-cyan border-b-2 border-primary-cyan">Contacto</a>
+            </nav>
+            
+            <!-- Botón de Menú para móvil -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <a href="#sobre-mi" class="block py-2 px-4 text-sm hover:bg-gray-100" onclick="closeMenu()">Sobre Mí</a>
+            <a href="#habilidades" class="block py-2 px-4 text-sm hover:bg-gray-100" onclick="closeMenu()">Habilidades</a>
+            <a href="#proyectos" class="block py-2 px-4 text-sm hover:bg-gray-100" onclick="closeMenu()">Proyectos</a>
+            <a href="#contacto" class="block py-2 px-4 text-sm hover:bg-gray-100 text-primary-cyan" onclick="closeMenu()">Contacto</a>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        
+        <!-- 2. SECCIÓN HERO / PORTADA (Página 1 del PDF) -->
+        <section id="hero" class="flex items-center justify-center text-center">
+            <div class="p-8 backdrop-blur-sm bg-black/20 rounded-xl">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 uppercase text-white">
+                    <span class="text-primary-cyan">LUIS DANIEL</span>
+                </h1>
+                <h2 class="text-3xl md:text-5xl font-light tracking-wider uppercase text-white">
+                    CISNEROS SUMANO
+                </h2>
+                <div class="mt-8">
+                    <a href="#sobre-mi" class="inline-block px-8 py-3 text-lg font-semibold rounded-full bg-primary-cyan text-gray-900 transition duration-300 hover:bg-cyan-400 shadow-cyan transform hover:scale-105">
+                        Conoce Más
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECCIÓN SOBRE MÍ (Página 2 del PDF) -->
+        <section id="sobre-mi" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-primary-cyan font-semibold uppercase text-sm">Mi Historia</span>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mt-2">SOBRE MÍ</h2>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center gap-12 max-w-5xl mx-auto">
+                    <!-- Placeholder de Imagen (como en la página 2 del PDF) -->
+                    <div class="md:w-1/3 flex-shrink-0">
+                        <!-- 🛑🛑 PUNTO DE INSERCIÓN 2: Reemplaza esta URL con tu foto de perfil 🛑🛑 -->
+                        <img src=https://i.ibb.co/prRY1xPN/prueba2.png" 
+                             alt="Imagen de Luis Daniel" 
+                             class="w-full h-auto object-cover rounded-xl shadow-lg border-4 border-primary-cyan"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x400/00bcd4/ffffff?text=FOTO+DE+PERFIL';">
+                    </div>
+                    
+                    <div class="md:w-2/3 text-lg space-y-4">
+                        <p>Soy **estudiante universitario de Mercadotecnia**, apasionado por el aprendizaje y por desarrollar proyectos que unan la creatividad con la estrategia.</p>
+                        <p>Me interesa crecer tanto en el ámbito académico como en lo personal, buscando siempre nuevas formas de aplicar lo aprendido en la vida real. Mi objetivo es dejar un impacto positivo en cada iniciativa en la que participo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN HABILIDADES (Página 3 del PDF) -->
+        <section id="habilidades" class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-primary-cyan font-semibold uppercase text-sm">Mis Fortalezas</span>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mt-2">Habilidades</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Tarjeta de Habilidad 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-cyan transition duration-300">
+                        <div class="flex items-center mb-3">
+                            <span class="text-3xl text-primary-cyan mr-4">&#9733;</span> <!-- Estrella como ícono -->
+                            <h3 class="text-xl font-bold">Organización y Trabajo en Equipo</h3>
+                        </div>
+                        <p class="text-gray-600">Capacidad para estructurar tareas y colaborar eficazmente con otros para alcanzar objetivos comunes.</p>
+                    </div>
+
+                    <!-- Tarjeta de Habilidad 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-cyan transition duration-300">
+                        <div class="flex items-center mb-3">
+                            <span class="text-3xl text-primary-cyan mr-4">&#9733;</span>
+                            <h3 class="text-xl font-bold">Comunicación Clara y Efectiva</h3>
+                        </div>
+                        <p class="text-gray-600">Transmisión de ideas de forma concisa y persuasiva, adaptando el mensaje al público.</p>
+                    </div>
+                    
+                    <!-- Tarjeta de Habilidad 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-cyan transition duration-300">
+                        <div class="flex items-center mb-3">
+                            <span class="text-3xl text-primary-cyan mr-4">&#9733;</span>
+                            <h3 class="text-xl font-bold">Planeación y Desarrollo de Proyectos</h3>
+                        </div>
+                        <p class="text-gray-600">Desde la conceptualización hasta la ejecución, asegurando una estructura lógica y bien definida.</p>
+                    </div>
+                    
+                    <!-- Tarjeta de Habilidad 4 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-cyan transition duration-300">
+                        <div class="flex items-center mb-3">
+                            <span class="text-3xl text-primary-cyan mr-4">&#9733;</span>
+                            <h3 class="text-xl font-bold">Creatividad e Innovación</h3>
+                        </div>
+                        <p class="text-gray-600">Generación de ideas frescas y soluciones originales para desafíos complejos.</p>
+                    </div>
+
+                    <!-- Tarjeta de Habilidad 5 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-cyan transition duration-300">
+                        <div class="flex items-center mb-3">
+                            <span class="text-3xl text-primary-cyan mr-4">&#9733;</span>
+                            <h3 class="text-xl font-bold">Análisis y Aprendizaje Rápido</h3>
+                        </div>
+                        <p class="text-gray-600">Habilidad para asimilar nueva información y aplicarla rápidamente en contextos reales.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SECCIÓN PASIONES / ÁREAS DE INTERÉS (Página 4 del PDF) -->
+        <section id="pasiones" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+                <div class="text-center mb-12">
+                    <span class="text-primary-cyan font-semibold uppercase text-sm">Lo que me mueve</span>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mt-2">Pasiones e Intereses</h2>
+                </div>
+                
+                <div class="text-center bg-gray-50 p-8 rounded-xl shadow-md space-y-4">
+                    <p class="text-xl font-medium text-gray-700 leading-relaxed">
+                        Me apasiona la **música con un estilo fresco**, la **organización de actividades** que conecten a las personas, y la **creación de proyectos** académicos y personales con impacto positivo y religioso.
+                    </p>
+                    <p class="text-lg text-gray-600 pt-4 font-light">
+                        Disfruto aprender y explorar temas relacionados con: 
+                        <span class="font-semibold text-primary-cyan">Mercadotecnia, Psicología, Filosofía, Finanzas y Tecnología.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 6. SECCIÓN PROYECTOS (Página 5 del PDF) -->
+        <section id="proyectos" class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-primary-cyan font-semibold uppercase text-sm">Mi Trayectoria</span>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mt-2">Proyectos Destacados</h2>
+                </div>
+
+                <div class="max-w-4xl mx-auto space-y-8">
+                    <!-- Tarjeta de Experiencia/Proyecto -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-primary-cyan transition duration-300 hover:shadow-xl">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Liderazgo y Organización de Eventos</h3>
+                        <p class="text-gray-700 mb-3">
+                            He participado en distintos proyectos: desde la **organización de campamentos y encuentros**, hasta la elaboración de eventos grandes como **Modelos de las Naciones Unidas (MUN)**.
+                        </p>
+                        <ul class="list-disc pl-6 text-gray-600 space-y-1">
+                            <li>Experiencia en logística de eventos a gran escala (MUN).</li>
+                            <li>Coordinación de equipos para actividades de conexión interpersonal.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Tarjeta de Experiencia/Proyecto 2 (Basado en el rol de asesor) -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-primary-cyan transition duration-300 hover:shadow-xl">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Asesoría Estratégica y Creativa</h3>
+                        <p class="text-gray-700 mb-3">
+                            He trabajado en la creación de **presentaciones**, y como **asesor de propuestas de negocio** y logística de eventos, siempre con la intención de aportar algo creativo, útil y bien estructurado.
+                        </p>
+                        <ul class="list-disc pl-6 text-gray-600 space-y-1">
+                            <li>Elaboración de presentaciones de alto impacto.</li>
+                            <li>Asesoría en estructura y viabilidad de propuestas de negocio.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="text-center pt-4">
+                        <a href="#contacto" class="inline-block px-8 py-3 text-lg font-semibold rounded-full bg-gray-800 text-white transition duration-300 hover:bg-primary-cyan hover:text-gray-900">
+                            Hablemos de tu Proyecto
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SECCIÓN CONTACTO (Formulario Simple) -->
+        <section id="contacto" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+                <div class="text-center mb-12">
+                    <span class="text-primary-cyan font-semibold uppercase text-sm">Trabajemos Juntos</span>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mt-2">Contáctame</h2>
+                </div>
+                
+                <form class="space-y-6 p-8 rounded-xl shadow-2xl bg-gray-50">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo</label>
+                        <input type="text" id="name" name="name" placeholder="Tu Nombre" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-primary-cyan focus:border-primary-cyan transition duration-150" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-primary-cyan focus:border-primary-cyan transition duration-150" required>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+                        <textarea id="message" name="message" rows="5" placeholder="¿Cómo puedo ayudarte?" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-primary-cyan focus:border-primary-cyan transition duration-150" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 text-lg font-bold rounded-lg bg-primary-cyan text-gray-900 transition duration-300 hover:bg-cyan-400 transform hover:scale-[1.01] shadow-md">
+                        Enviar Mensaje
+                    </button>
+                    <!-- Nota: Los formularios en HTML solo envían datos a un servidor. En este entorno, el botón simplemente se muestra, pero se necesitaría un backend real (como Firebase Functions o un servicio de correo) para que funcione. -->
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2024 Luis Daniel Cisneros Sumano. Desarrollado con ❤️ y <span class="text-primary-cyan">Tailwind CSS</span>.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para funcionalidad de menú móvil
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Cierra el menú móvil al hacer clic en un enlace (para mejor UX en móvil)
+        function closeMenu() {
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // JavaScript para simular scroll suave al hacer clic en los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
